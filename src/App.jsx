@@ -1,207 +1,158 @@
 import React, { useState, createContext, useContext } from 'react';
 
 /* ==========================================================================
-   1. EXPANDED PROFESSIONAL DATASET WITH REAL HTML5 VIDEOS
+   1. 80-COURSE DATASET GENERATOR ENGINE
    ========================================================================== */
 
-const COURSES_DATA = [
-  {
-    id: 'web-dev-101',
-    title: 'Executive Full-Stack Engineering Blueprint',
-    category: 'Development',
-    level: 'Intermediate',
-    instructor: {
-      name: 'Dr. Alex Morgan',
-      role: 'Principal Engineer @ TechCorp',
-      avatar: 'AM'
-    },
-    rating: 4.9,
-    reviewsCount: 1240,
-    studentsCount: 18450,
-    price: 89.99,
-    badge: 'BESTSELLER',
-    thumbnail: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop',
-    description: 'Master full-stack systems, architectural patterns, modern React, dynamic node runtimes, and enterprise deployment strategies.',
-    outcomes: [
-      'Architect scalable enterprise web applications from scratch',
-      'Master state management engines, dynamic hooks, and async flows',
-      'Design RESTful & GraphQL microservice backends',
-      'Implement automated continuous integration (CI/CD) pipelines'
-    ],
-    quiz: {
-      title: 'Full-Stack Architecture Knowledge Check',
-      questions: [
-        {
-          id: 'q1',
-          question: 'What is the primary benefit of virtual DOM reconciliation?',
-          options: ['Direct GPU hardware access', 'Minimizing layout repaints', 'Automatic database indexing'],
-          correctIndex: 1
-        },
-        {
-          id: 'q2',
-          question: 'Which HTTP method is typically idempotent?',
-          options: ['POST', 'PUT', 'PATCH'],
-          correctIndex: 1
-        }
-      ]
-    },
-    sections: [
-      {
-        id: 'sec-1',
-        title: 'Module 1 — System Design & Frontend Foundations',
-        lessons: [
-          { id: 'les-1', title: '1. Architecture & Rendering Pipelines', duration: '0:15', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-          { id: 'les-2', title: '2. High-Performance Virtual DOM Patterns', duration: '0:15', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' },
-          { id: 'les-3', title: '3. Micro-Frontend Modular Setup', duration: '0:15', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4' }
-        ]
-      },
-      {
-        id: 'sec-2',
-        title: 'Module 2 — Microservices & Asynchronous Node',
-        lessons: [
-          { id: 'les-4', title: '4. Non-blocking I/O & Event Loops', duration: '0:15', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoylikes.mp4' },
-          { id: 'les-5', title: '5. Containerized Microservice Communication', duration: '0:15', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'uiux-201',
-    title: 'Enterprise Design Systems & UI/UX Mastery',
-    category: 'Design',
-    level: 'All Levels',
-    instructor: {
-      name: 'Maya Carter',
-      role: 'Lead Product Designer',
-      avatar: 'MC'
-    },
-    rating: 4.8,
-    reviewsCount: 980,
-    studentsCount: 11200,
-    price: 69.99,
-    badge: 'TOP RATED',
-    thumbnail: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=600&auto=format&fit=crop',
-    description: 'Build enterprise-grade design systems, cohesive component libraries, accessible contrast systems, and high-fidelity Figma prototypes.',
-    outcomes: [
-      'Build atomic design token systems for global brands',
-      'Conduct accessibility audits and WCAG compliance checks',
-      'Prototype dynamic micro-interactions in Figma',
-      'Hand off developer-ready design assets smoothly'
-    ],
-    quiz: {
-      title: 'Design Systems & Accessibility Assessment',
-      questions: [
-        {
-          id: 'q1',
-          question: 'What does WCAG minimum contrast ratio requirement for normal text stand at (AA level)?',
-          options: ['3:1', '4.5:1', '7:1'],
-          correctIndex: 1
-        }
-      ]
-    },
-    sections: [
-      {
-        id: 'sec-ui-1',
-        title: 'Module 1 — Design Tokens & Figma Tokens',
-        lessons: [
-          { id: 'les-ui-1', title: '1. Structuring Global Color Tokens', duration: '0:52', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4' },
-          { id: 'les-ui-2', title: '2. Responsive Typography Grids', duration: '0:30', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackSeeTheWorld.mp4' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'cloud-301',
-    title: 'AWS Cloud Architect & DevOps Engineering',
-    category: 'DevOps',
-    level: 'Advanced',
-    instructor: {
-      name: 'David Vance',
-      role: 'Principal Cloud Architect',
-      avatar: 'DV'
-    },
-    rating: 4.95,
-    reviewsCount: 710,
-    studentsCount: 8400,
-    price: 99.99,
-    badge: 'HOT',
-    thumbnail: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop',
-    description: 'Master AWS infrastructure with Terraform, Docker containers, Kubernetes cluster management, and automated GitOps pipelines.',
-    outcomes: [
-      'Manage Infrastructure as Code (IaC) via Terraform',
-      'Deploy resilient Kubernetes clusters in AWS EKS',
-      'Automate deployment pipelines using GitHub Actions',
-      'Implement zero-trust security & IAM policies'
-    ],
-    quiz: {
-      title: 'DevOps Infrastructure Validation',
-      questions: [
-        {
-          id: 'q1',
-          question: 'Which tool is primarily used for declarative Infrastructure as Code?',
-          options: ['Docker', 'Terraform', 'Prometheus'],
-          correctIndex: 1
-        }
-      ]
-    },
-    sections: [
-      {
-        id: 'sec-dev-1',
-        title: 'Module 1 — Terraform Infrastructure Basics',
-        lessons: [
-          { id: 'les-dev-1', title: '1. Writing Declarative HCF Infrastructure', duration: '0:12', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'ai-401',
-    title: 'Applied Machine Learning & Neural Networks',
-    category: 'Data & AI',
-    level: 'Advanced',
-    instructor: {
-      name: 'Dr. Elena Rostova',
-      role: 'AI Researcher',
-      avatar: 'ER'
-    },
-    rating: 4.92,
-    reviewsCount: 1530,
-    studentsCount: 14200,
-    price: 109.99,
-    badge: 'NEW',
-    thumbnail: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&auto=format&fit=crop',
-    description: 'Train deep neural networks using PyTorch, understand transformer architectures, and deploy LLM applications locally.',
-    outcomes: [
-      'Build convolutional & transformer neural models',
-      'Optimize neural weights with advanced backpropagation',
-      'Fine-tune Large Language Models (LLMs) with custom data',
-      'Deploy real-time inference models using FastAPI'
-    ],
-    quiz: {
-      title: 'Neural Architecture Assessment',
-      questions: [
-        {
-          id: 'q1',
-          question: 'What mechanism powers contextual awareness in Transformer models?',
-          options: ['Self-Attention', 'Convolutional Filters', 'Recurrent Unrolling'],
-          correctIndex: 0
-        }
-      ]
-    },
-    sections: [
-      {
-        id: 'sec-ai-1',
-        title: 'Module 1 — PyTorch Core Architecture',
-        lessons: [
-          { id: 'les-ai-1', title: '1. Tensors & Dynamic Computation Graphs', duration: '0:15', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4' }
-        ]
-      }
-    ]
-  }
+const VIDEO_POOL = [
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoylikes.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackSeeTheWorld.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4'
 ];
 
+const THUMBNAIL_POOL = [
+  'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop'
+];
+
+const CATEGORIES = [
+  'Development', 'Design', 'DevOps', 'Data & AI', 
+  'Cybersecurity', 'Cloud Computing', 'Mobile Development', 'Product & Strategy'
+];
+
+const INSTRUCTORS = [
+  { name: 'Dr. Alex Morgan', role: 'Principal Engineer @ TechCorp', avatar: 'AM' },
+  { name: 'Maya Carter', role: 'Lead Product Designer', avatar: 'MC' },
+  { name: 'David Vance', role: 'Principal Cloud Architect', avatar: 'DV' },
+  { name: 'Dr. Elena Rostova', role: 'AI Specialist & Researcher', avatar: 'ER' },
+  { name: 'Marcus Chen', role: 'Senior Cybersecurity Lead', avatar: 'MC' },
+  { name: 'Sarah Jenkins', role: 'Staff Mobile Architect', avatar: 'SJ' },
+  { name: 'Liam O\'Connor', role: 'DevOps Lead Engineer', avatar: 'LO' },
+  { name: 'Rachel Adams', role: 'VP of Product Management', avatar: 'RA' }
+];
+
+const TOPIC_SEEDS = [
+  { cat: 'Development', subjects: ['React 19 & Next.js', 'Rust Systems Programming', 'Go Microservices', 'TypeScript Deep Dive', 'GraphQL Architecture', 'WebAssembly Frameworks', 'Node.js Performance', 'Python Backend Engineering', 'Dockerized Rails 7', 'Modern C++ Core'] },
+  { cat: 'Design', subjects: ['Figma Design Tokens', 'UX Research & Usability', '3D Motion in Spline', 'Design Systems Scale', 'Accessibility (WCAG 2.2)', 'Micro-Interactions Mastery', 'Mobile UI Design Rules', 'Enterprise Brand Identity', 'Design Ops & Workflow', 'Web Animation & Canvas'] },
+  { cat: 'DevOps', subjects: ['Kubernetes in Production', 'Terraform IaC Blueprint', 'CI/CD with GitHub Actions', 'Prometheus & Grafana Ops', 'Site Reliability (SRE)', 'Ansible Automation', 'Docker Swarm & Compose', 'Linux Kernel Internals', 'GitOps with ArgoCD', 'Serverless Architecture'] },
+  { cat: 'Data & AI', subjects: ['PyTorch Neural Networks', 'Large Language Models (LLMs)', 'LangChain & RAG Systems', 'Data Engineering Pipelines', 'Apache Spark Big Data', 'Computer Vision with OpenCV', 'Pandas & Data Science', 'Reinforcement Learning', 'MLOps & Model Deployment', 'Vector Databases (Pinecone)'] },
+  { cat: 'Cybersecurity', subjects: ['Ethical Hacking & Network Pen', 'Zero-Trust Security Framework', 'Application Security (AppSec)', 'Cloud Pen Testing AWS', 'Defensive Cyber Operations', 'Cryptography & Encryption', 'Malware Analysis Core', 'Threat Hunting & SIEM', 'OWASP Top 10 Security', 'Bug Bounty Hunting'] },
+  { cat: 'Cloud Computing', subjects: ['AWS Solutions Architect Pro', 'Azure Cloud Administration', 'Google Cloud (GCP) DevOps', 'Multi-Cloud Strategy', 'Cloud Cost Optimization', 'Serverless Event Architecture', 'AWS IAM & Security Rules', 'Edge Computing Networks', 'Cloud Storage & Databases', 'Kubernetes EKS Integration'] },
+  { cat: 'Mobile Development', subjects: ['Flutter Cross-Platform', 'React Native Advanced UI', 'SwiftUI iOS Development', 'Kotlin Android Mastery', 'Mobile Security & Auth', 'Jetpack Compose Apps', 'App Store Deployment Strategy', 'Mobile CI/CD Pipelines', 'Offline-First Data Sync', 'GraphQL for Mobile'] },
+  { cat: 'Product & Strategy', subjects: ['Product Management Lifecycle', 'Agile & Scrum Leadership', 'SaaS Growth & Metrics', 'Data-Driven Product Decisions', 'Tech Startup Foundations', 'Product Analytics with Amplitude', 'Engineering Team Leadership', 'Customer Discovery Frameworks', 'API Strategy for Business', 'Monetization Models'] }
+];
+
+// GENERATE EXACTLY 80 DISTINCT COURSES
+const generate80Courses = () => {
+  const dataset = [];
+  let courseIdCount = 1;
+
+  TOPIC_SEEDS.forEach((topicGroup) => {
+    topicGroup.subjects.forEach((subject, subIdx) => {
+      const id = `course-${courseIdCount}`;
+      const category = topicGroup.cat;
+      const levelOptions = ['Beginner', 'Intermediate', 'Advanced', 'All Levels'];
+      const badgeOptions = ['BESTSELLER', 'HOT', 'TOP RATED', 'NEW', 'FEATURED'];
+      
+      const level = levelOptions[subIdx % levelOptions.length];
+      const badge = badgeOptions[subIdx % badgeOptions.length];
+      const instructor = INSTRUCTORS[subIdx % INSTRUCTORS.length];
+      const thumbnail = THUMBNAIL_POOL[(courseIdCount - 1) % THUMBNAIL_POOL.length];
+      const price = Number((49.99 + (subIdx * 10)).toFixed(2));
+      const rating = Number((4.6 + ((subIdx % 4) * 0.1)).toFixed(2));
+
+      dataset.push({
+        id,
+        title: `${subject} Executive Masterclass`,
+        category,
+        level,
+        instructor,
+        rating,
+        reviewsCount: 450 + (subIdx * 120),
+        studentsCount: 3200 + (subIdx * 850),
+        price,
+        badge,
+        thumbnail,
+        description: `Comprehensive industry-standard training on ${subject}. Master real-world workflows, production architecture, and best practices.`,
+        outcomes: [
+          `Master modern architecture for ${subject}`,
+          'Implement enterprise production standards',
+          'Optimize execution speed and workflow pipelines',
+          'Deploy real-world scalable solutions'
+        ],
+        quiz: {
+          title: `${subject} Knowledge Assessment`,
+          questions: [
+            {
+              id: 'q1',
+              question: `What is a core principle when optimizing ${subject}?`,
+              options: ['Minimizing execution latency', 'Ignoring security specs', 'Hardcoding secrets'],
+              correctIndex: 0
+            },
+            {
+              id: 'q2',
+              question: `Which methodology is recommended for scaling ${subject}?`,
+              options: ['Monolithic single-threading', 'Modular standard patterns', 'Manual deployments'],
+              correctIndex: 1
+            }
+          ]
+        },
+        sections: [
+          {
+            id: `sec-${courseIdCount}-1`,
+            title: 'Module 1 — Core Principles & Setup',
+            lessons: [
+              {
+                id: `les-${courseIdCount}-1`,
+                title: '1. Fundamentals & Environment Configuration',
+                duration: '0:15',
+                videoUrl: VIDEO_POOL[(courseIdCount - 1) % VIDEO_POOL.length]
+              },
+              {
+                id: `les-${courseIdCount}-2`,
+                title: '2. Deep Dive Architectural Patterns',
+                duration: '0:15',
+                videoUrl: VIDEO_POOL[courseIdCount % VIDEO_POOL.length]
+              }
+            ]
+          },
+          {
+            id: `sec-${courseIdCount}-2`,
+            title: 'Module 2 — Advanced Implementation',
+            lessons: [
+              {
+                id: `les-${courseIdCount}-3`,
+                title: '3. Real-world Deployment & Optimization',
+                duration: '0:15',
+                videoUrl: VIDEO_POOL[(courseIdCount + 1) % VIDEO_POOL.length]
+              }
+            ]
+          }
+        ]
+      });
+
+      courseIdCount++;
+    });
+  });
+
+  return dataset;
+};
+
+const COURSES_DATA = generate80Courses();
+
 /* ==========================================================================
-   2. GLOBAL CONTEXT & STATE ENGINE
+   2. GLOBAL STATE ENGINE
    ========================================================================== */
 
 const LearnifyContext = createContext();
@@ -211,20 +162,20 @@ export function LearnifyProvider({ children }) {
     name: 'user',
     email: 'user@example.com',
     role: 'Senior Developer',
-    streakDays: 12,
-    xpPoints: 3450
+    streakDays: 14,
+    xpPoints: 4200
   });
 
   const [enrollments, setEnrollments] = useState({
-    'web-dev-101': {
-      completedLessons: ['les-1'],
-      lastLessonId: 'les-2',
+    'course-1': {
+      completedLessons: ['les-1-1'],
+      lastLessonId: 'les-1-2',
       enrolledAt: '2026-08-01',
       quizPassed: false
     }
   });
 
-  const [wishlist, setWishlist] = useState(['uiux-201', 'ai-401']);
+  const [wishlist, setWishlist] = useState(['course-2', 'course-11', 'course-31']);
   const [toastMessage, setToastMessage] = useState('');
   const [lessonNotes, setLessonNotes] = useState({});
 
@@ -234,20 +185,20 @@ export function LearnifyProvider({ children }) {
   };
 
   const toggleWishlist = (courseId) => {
-    setWishlist(prevWishlist => {
-      const isWishlisted = prevWishlist.includes(courseId);
-      if (isWishlisted) {
+    setWishlist(prev => {
+      const exists = prev.includes(courseId);
+      if (exists) {
         showToast('Removed from wishlist.');
-        return prevWishlist.filter(id => id !== courseId);
+        return prev.filter(id => id !== courseId);
       } else {
         showToast('Added to wishlist! ❤️');
-        return [...prevWishlist, courseId];
+        return [...prev, courseId];
       }
     });
   };
 
   const removeFromWishlist = (courseId) => {
-    setWishlist(prevWishlist => prevWishlist.filter(id => id !== courseId));
+    setWishlist(prev => prev.filter(id => id !== courseId));
     showToast('Removed from wishlist.');
   };
 
@@ -266,7 +217,6 @@ export function LearnifyProvider({ children }) {
         }
       }));
 
-      // Grant XP boost on enrollment
       setUser(prev => ({ ...prev, xpPoints: prev.xpPoints + 150 }));
       showToast('Enrolled successfully! +150 XP 🎉');
     }
@@ -279,7 +229,7 @@ export function LearnifyProvider({ children }) {
     let updatedList = [];
     if (isCompleted) {
       updatedList = current.completedLessons.filter(id => id !== lessonId);
-      showToast('Lesson status updated.');
+      showToast('Lesson marked uncompleted.');
     } else {
       updatedList = [...current.completedLessons, lessonId];
       setUser(prev => ({ ...prev, xpPoints: prev.xpPoints + 50 }));
@@ -355,7 +305,7 @@ export function LearnifyProvider({ children }) {
 const useLearnify = () => useContext(LearnifyContext);
 
 /* ==========================================================================
-   3. MAIN APPLICATION SHELL
+   3. MAIN APPLICATION SHELL & ROUTER
    ========================================================================== */
 
 export default function App() {
@@ -404,14 +354,14 @@ function MainLayout() {
     setShowCertificateModal(true);
   };
 
+  const categories = ['All', ...CATEGORIES];
+
   const filteredCourses = courses.filter(c => {
     const matchesSearch = c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           c.category.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory === 'All' || c.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
-
-  const categories = ['All', 'Development', 'Design', 'DevOps', 'Data & AI'];
 
   return (
     <div style={styles.appWrapper}>
@@ -443,17 +393,15 @@ function MainLayout() {
         </div>
       )}
 
-      {/* Persistent Global Sticky Header */}
+      {/* Header Bar */}
       {activeTab !== 'lesson-player' && (
         <header style={styles.navbar}>
           <div style={styles.navContainer}>
-            {/* Brand Group */}
             <div style={styles.brandGroup} onClick={() => setActiveTab('dashboard')}>
               <div style={styles.logoBadge}>L</div>
-              <span style={styles.brandTitle}>LEARNIFY <span style={styles.proTag}>PRO</span></span>
+              <span style={styles.brandTitle}>LEARNIFY <span style={styles.proTag}>80 PRO</span></span>
             </div>
 
-            {/* Nav Tab Links */}
             <nav style={styles.navLinks}>
               <button
                 onClick={() => setActiveTab('dashboard')}
@@ -465,7 +413,7 @@ function MainLayout() {
                 onClick={() => setActiveTab('explore')}
                 style={activeTab === 'explore' ? styles.activeNavLink : styles.navLink}
               >
-                Explore Catalog
+                Catalog ({courses.length})
               </button>
               <button
                 onClick={() => setActiveTab('wishlist')}
@@ -476,12 +424,11 @@ function MainLayout() {
               </button>
             </nav>
 
-            {/* Global Search Bar */}
             <div style={styles.searchBox}>
               <span style={{ fontSize: '12px', color: '#64748b' }}>🔍</span>
               <input
                 type="text"
-                placeholder="Search catalog..."
+                placeholder="Search 80 catalog items..."
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -491,11 +438,10 @@ function MainLayout() {
               />
             </div>
 
-            {/* User Profile Quick Pill */}
             <div style={styles.profilePill} onClick={() => setActiveTab('profile')}>
               <div style={styles.avatarCircle}>U</div>
               <div>
-                <span style={styles.userNameText}>Welcome back {user.name}</span>
+                <span style={styles.userNameText}>Welcome {user.name}</span>
                 <span style={styles.userXP}>{user.xpPoints} XP</span>
               </div>
             </div>
@@ -503,22 +449,22 @@ function MainLayout() {
         </header>
       )}
 
-      {/* Main View Router */}
+      {/* Content Area */}
       <main style={styles.mainContainer}>
 
-        {/* ---------------- 1. DASHBOARD VIEW ---------------- */}
+        {/* 1. DASHBOARD VIEW */}
         {activeTab === 'dashboard' && (
           <div style={styles.contentSection}>
             <div style={styles.heroBanner}>
               <div>
-                <span style={styles.subTag}>LEARNING METRICS & GOALS</span>
+                <span style={styles.subTag}>LEARNING DASHBOARD & PROGRESS</span>
                 <h1 style={styles.heroHeading}>WELCOME BACK USER</h1>
-                <p style={styles.heroSubtext}>Continue your enrolled executive learning tracks below.</p>
+                <p style={styles.heroSubtext}>Select any of your enrolled tracks or browse all 80 executive programs.</p>
               </div>
               <div style={styles.statsGroup}>
                 <div style={styles.statBox}>
                   <span style={styles.statVal}>{user.streakDays} 🔥</span>
-                  <span style={styles.statLbl}>Active Streak</span>
+                  <span style={styles.statLbl}>Streak</span>
                 </div>
                 <div style={styles.statBox}>
                   <span style={styles.statVal}>{Object.keys(enrollments).length}</span>
@@ -531,11 +477,11 @@ function MainLayout() {
               </div>
             </div>
 
-            <h2 style={styles.sectionTitle}>IN-PROGRESS CURRICULUMS</h2>
+            <h2 style={styles.sectionTitle}>MY ENROLLED PROGRAMS</h2>
             {Object.keys(enrollments).length === 0 ? (
               <div style={styles.emptyBox}>
                 <p>You haven't enrolled in any tracks yet.</p>
-                <button onClick={() => setActiveTab('explore')} style={styles.btnPrimary}>Browse Executive Catalog</button>
+                <button onClick={() => setActiveTab('explore')} style={styles.btnPrimary}>Browse 80 Courses</button>
               </div>
             ) : (
               <div style={styles.gridTwo}>
@@ -583,17 +529,17 @@ function MainLayout() {
           </div>
         )}
 
-        {/* ---------------- 2. EXPLORE CATALOG VIEW ---------------- */}
+        {/* 2. EXPLORE 80 CATALOG VIEW */}
         {activeTab === 'explore' && (
           <div style={styles.contentSection}>
             <div style={{ marginBottom: '24px' }}>
-              <h1 style={styles.heroHeading}>EXECUTIVE CATALOG</h1>
-              <p style={styles.heroSubtext}>Filter and discover professional programs taught by industry leaders.</p>
+              <h1 style={styles.heroHeading}>EXPLORE 80 MASTERCLASSES</h1>
+              <p style={styles.heroSubtext}>Showing {filteredCourses.length} of {courses.length} total active industry programs.</p>
             </div>
 
-            {/* Filter Bar */}
+            {/* Filter Pills */}
             <div style={styles.filterBar}>
-              <span style={{ fontSize: '12px', fontWeight: '700', color: '#94a3b8' }}>Filter Category:</span>
+              <span style={{ fontSize: '12px', fontWeight: '700', color: '#94a3b8' }}>Categories:</span>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {categories.map(cat => (
                   <button
@@ -677,7 +623,7 @@ function MainLayout() {
           </div>
         )}
 
-        {/* ---------------- 3. COURSE DETAILS & SYLLABUS VIEW ---------------- */}
+        {/* 3. DETAILS & SYLLABUS VIEW */}
         {activeTab === 'course-details' && selectedCourseId && (() => {
           const course = courses.find(c => c.id === selectedCourseId);
           const isEnrolled = !!enrollments[course.id];
@@ -688,16 +634,14 @@ function MainLayout() {
               <button onClick={() => setActiveTab('explore')} style={styles.backBtn}>← Back to Catalog</button>
 
               <div style={styles.detailsSplitGrid}>
-                {/* Left Column: Details & Syllabus */}
                 <div>
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <span style={styles.categoryBadge}>{course.category}</span>
                     <span style={{ fontSize: '11px', color: '#94a3b8' }}>• {course.level}</span>
                   </div>
-                  <h1 style={{ ...styles.heroHeading, fontSize: '32px', margin: '10px 0' }}>{course.title}</h1>
+                  <h1 style={{ ...styles.heroHeading, fontSize: '30px', margin: '10px 0' }}>{course.title}</h1>
                   <p style={{ ...styles.heroSubtext, fontSize: '15px', lineHeight: '1.6' }}>{course.description}</p>
 
-                  {/* Instructor Bio Box */}
                   <div style={styles.instructorBox}>
                     <div style={styles.largeAvatar}>{course.instructor.avatar}</div>
                     <div>
@@ -707,7 +651,6 @@ function MainLayout() {
                     </div>
                   </div>
 
-                  {/* Learning Outcomes */}
                   <div style={styles.outcomesBox}>
                     <h3 style={styles.boxHeading}>KEY SKILLS & LEARNING OUTCOMES</h3>
                     <div style={styles.gridTwo}>
@@ -719,8 +662,7 @@ function MainLayout() {
                     </div>
                   </div>
 
-                  {/* Syllabus Modules */}
-                  <h3 style={{ ...styles.boxHeading, marginTop: '28px' }}>CURRICULUM BREAKDOWN</h3>
+                  <h3 style={{ ...styles.boxHeading, marginTop: '28px' }}>CURRICULUM SYLLABUS</h3>
                   {course.sections.map(sec => (
                     <div key={sec.id} style={styles.syllabusAccordion}>
                       <h4 style={styles.accordionHeader}>{sec.title}</h4>
@@ -736,7 +678,6 @@ function MainLayout() {
                   ))}
                 </div>
 
-                {/* Right Column: Working Enrollment Sidebar */}
                 <div>
                   <div style={styles.stickySidebar}>
                     <img src={course.thumbnail} alt={course.title} style={styles.sidebarImg} />
@@ -747,7 +688,7 @@ function MainLayout() {
                         onClick={() => openLessonPlayer(course.id, enrollments[course.id]?.lastLessonId || course.sections[0].lessons[0].id)}
                         style={{ ...styles.btnPrimary, width: '100%', padding: '12px', textAlign: 'center' }}
                       >
-                        Launch Player ({progress}%)
+                        Launch Lesson Player ({progress}%)
                       </button>
                     ) : (
                       <button
@@ -764,7 +705,7 @@ function MainLayout() {
           );
         })()}
 
-        {/* ---------------- 4. REAL VIDEO PLAYER VIEW ---------------- */}
+        {/* 4. REAL VIDEO PLAYER VIEW */}
         {activeTab === 'lesson-player' && selectedCourseId && selectedLessonId && (
           <LessonPlayerView
             courseId={selectedCourseId}
@@ -774,11 +715,11 @@ function MainLayout() {
           />
         )}
 
-        {/* ---------------- 5. WISHLIST VIEW ---------------- */}
+        {/* 5. WISHLIST VIEW */}
         {activeTab === 'wishlist' && (
           <div style={styles.contentSection}>
             <h1 style={styles.heroHeading}>SAVED WISHLIST</h1>
-            <p style={styles.heroSubtext}>Your saved tracks for future career development.</p>
+            <p style={styles.heroSubtext}>Your saved tracks for future development.</p>
 
             {wishlist.length === 0 ? (
               <div style={styles.emptyBox}>
@@ -794,12 +735,7 @@ function MainLayout() {
                       <h3 style={styles.cardTitle}>{course.title}</h3>
                       <p style={styles.cardDesc}>{course.description}</p>
                       <div style={styles.cardFooterRow}>
-                        <button
-                          onClick={() => removeFromWishlist(course.id)}
-                          style={styles.btnRemove}
-                        >
-                          Remove ✕
-                        </button>
+                        <button onClick={() => removeFromWishlist(course.id)} style={styles.btnRemove}>Remove ✕</button>
                         <button onClick={() => handleEnrollAndStart(course.id)} style={styles.btnPrimary}>Enroll Now</button>
                       </div>
                     </div>
@@ -810,7 +746,7 @@ function MainLayout() {
           </div>
         )}
 
-        {/* ---------------- 6. PROFILE VIEW ---------------- */}
+        {/* 6. PROFILE VIEW */}
         {activeTab === 'profile' && (
           <div style={styles.contentSection}>
             <div style={{ ...styles.dashboardCard, maxWidth: '580px', margin: '20px auto', padding: '32px' }}>
@@ -834,8 +770,8 @@ function MainLayout() {
                   <strong>{user.xpPoints} ⚡</strong>
                 </div>
                 <div style={styles.profileDataRow}>
-                  <span>Enrolled Programs:</span>
-                  <strong>{Object.keys(enrollments).length} Active Tracks</strong>
+                  <span>Catalog Access:</span>
+                  <strong>Full Access (80 Courses)</strong>
                 </div>
               </div>
             </div>
@@ -844,63 +780,45 @@ function MainLayout() {
 
       </main>
 
-      {/* ---------------- 7. RICH MODERN FOOTER ---------------- */}
+      {/* Footer */}
       {activeTab !== 'lesson-player' && (
         <footer style={styles.footerContainer}>
           <div style={styles.footerInner}>
             <div style={styles.footerGrid}>
-              {/* Brand Col */}
               <div>
                 <div style={{ ...styles.brandGroup, marginBottom: '12px' }}>
                   <div style={styles.logoBadge}>L</div>
                   <span style={styles.brandTitle}>LEARNIFY <span style={styles.proTag}>PRO</span></span>
                 </div>
                 <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: '1.6', maxWidth: '300px' }}>
-                  Empowering ambitious engineers, designers, and managers with executive-level technical skills and verified certifications.
+                  Empowering ambitious engineers, designers, and managers with 80+ executive-level technical masterclasses.
                 </p>
               </div>
 
-              {/* Quick Links Col */}
               <div>
                 <h4 style={styles.footerColTitle}>PLATFORM</h4>
                 <div style={styles.footerLinkList}>
-                  <button onClick={() => setActiveTab('explore')} style={styles.footerLink}>Catalog</button>
+                  <button onClick={() => setActiveTab('explore')} style={styles.footerLink}>Catalog (80)</button>
                   <button onClick={() => setActiveTab('dashboard')} style={styles.footerLink}>Dashboard</button>
                   <button onClick={() => setActiveTab('wishlist')} style={styles.footerLink}>Saved Wishlist</button>
                   <button onClick={() => setActiveTab('profile')} style={styles.footerLink}>My Profile</button>
                 </div>
               </div>
 
-              {/* Categories Col */}
-              <div>
-                <h4 style={styles.footerColTitle}>POPULAR TRACKS</h4>
-                <div style={styles.footerLinkList}>
-                  <span style={styles.footerLink}>Full-Stack Development</span>
-                  <span style={styles.footerLink}>AWS & Cloud Architecture</span>
-                  <span style={styles.footerLink}>Applied Machine Learning</span>
-                </div>
-              </div>
-
-              {/* Enterprise Stats */}
               <div>
                 <h4 style={styles.footerColTitle}>ENTERPRISE STATS</h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <span style={{ fontSize: '12px', color: '#cbd5e1' }}>🚀 Over <strong>85,000+</strong> Active Engineers</span>
+                  <span style={{ fontSize: '12px', color: '#cbd5e1' }}>🚀 Over <strong>85,000+</strong> Active Learners</span>
                   <span style={{ fontSize: '12px', color: '#cbd5e1' }}>⭐ <strong>4.9/5</strong> Average Track Rating</span>
-                  <span style={{ fontSize: '12px', color: '#cbd5e1' }}>🏆 <strong>98%</strong> Career Advancement Rate</span>
+                  <span style={{ fontSize: '12px', color: '#cbd5e1' }}>🏆 <strong>80</strong> Executive Masterclasses</span>
                 </div>
               </div>
             </div>
 
             <div style={styles.footerBottomBar}>
               <span style={{ fontSize: '12px', color: '#64748b' }}>
-                © 2026 Learnify Pro, Inc. All rights reserved. Built for professional growth.
+                © 2026 Learnify Pro, Inc. All rights reserved.
               </span>
-              <div style={{ display: 'flex', gap: '16px', fontSize: '12px', color: '#64748b' }}>
-                <span style={{ cursor: 'pointer' }}>Privacy Policy</span>
-                <span style={{ cursor: 'pointer' }}>Terms of Service</span>
-                <span style={{ cursor: 'pointer' }}>Security</span>
-              </div>
             </div>
           </div>
         </footer>
@@ -910,7 +828,7 @@ function MainLayout() {
 }
 
 /* ==========================================================================
-   4. LESSON PLAYER & QUIZ ENGINE
+   4. LESSON PLAYER VIEW
    ========================================================================== */
 
 function LessonPlayerView({ courseId, lessonId, onSelectLesson, onBack }) {
@@ -952,7 +870,6 @@ function LessonPlayerView({ courseId, lessonId, onSelectLesson, onBack }) {
 
   return (
     <div style={styles.playerWrapper}>
-      {/* Top Navigation Strip */}
       <div style={styles.playerNavStrip}>
         <button onClick={onBack} style={styles.backBtn}>← Exit to Course Info</button>
         <span style={{ fontSize: '13px', fontWeight: '700', color: '#cbd5e1' }}>
@@ -962,9 +879,8 @@ function LessonPlayerView({ courseId, lessonId, onSelectLesson, onBack }) {
       </div>
 
       <div style={styles.playerTwoColLayout}>
-        {/* Left Column: Video Viewport & Tabs */}
         <div style={{ flex: '3' }}>
-          {/* Functional Standard HTML5 Video Player */}
+          {/* HTML5 Video Player */}
           <div style={styles.videoViewport}>
             <video
               key={currentLesson.videoUrl}
@@ -990,7 +906,6 @@ function LessonPlayerView({ courseId, lessonId, onSelectLesson, onBack }) {
             </button>
           </div>
 
-          {/* Player Navigation Tabs */}
           <div style={styles.tabNavRow}>
             <button
               onClick={() => setActiveTab('overview')}
@@ -1002,7 +917,7 @@ function LessonPlayerView({ courseId, lessonId, onSelectLesson, onBack }) {
               onClick={() => setActiveTab('notes')}
               style={activeTab === 'notes' ? styles.activeTabBtn : styles.tabBtn}
             >
-              Private Notes ({notesList.length})
+              Notes ({notesList.length})
             </button>
             <button
               onClick={() => setActiveTab('quiz')}
@@ -1021,7 +936,7 @@ function LessonPlayerView({ courseId, lessonId, onSelectLesson, onBack }) {
           {activeTab === 'notes' && (
             <div style={{ padding: '16px 0' }}>
               <textarea
-                placeholder="Write a private technical note for this video timestamp..."
+                placeholder="Write a private technical note..."
                 value={noteInput}
                 onChange={(e) => setNoteInput(e.target.value)}
                 style={styles.textArea}
@@ -1087,7 +1002,6 @@ function LessonPlayerView({ courseId, lessonId, onSelectLesson, onBack }) {
           )}
         </div>
 
-        {/* Right Column: Playlist Sidebar */}
         <div style={styles.playlistSidebar}>
           <h3 style={{ fontSize: '13px', fontWeight: '800', letterSpacing: '0.5px', marginBottom: '16px' }}>MODULE PLAYLIST</h3>
           {course.sections.map(sec => (
@@ -1124,7 +1038,7 @@ function LessonPlayerView({ courseId, lessonId, onSelectLesson, onBack }) {
 }
 
 /* ==========================================================================
-   5. INLINE CSS STYLESHEET
+   5. STYLESHEET
    ========================================================================== */
 
 const globalStyles = `
@@ -1177,7 +1091,7 @@ const styles = {
   wishlistBtn: { position: 'absolute', top: '10px', right: '10px', background: 'rgba(2, 6, 23, 0.85)', padding: '6px 8px', borderRadius: '50%', fontSize: '14px', border: 'none', cursor: 'pointer', zIndex: 10 },
   catalogCardBody: { padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px', flex: '1' },
   metaRow: { display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#94a3b8' },
-  cardTitle: { fontSize: '16px', fontWeight: '700', lineHeight: '1.4' },
+  cardTitle: { fontSize: '15px', fontWeight: '700', lineHeight: '1.4' },
   cardDesc: { fontSize: '12px', color: '#94a3b8', lineHeight: '1.5' },
   cardFooterRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #1e293b' },
   priceText: { fontSize: '18px', fontWeight: '800', color: '#f8fafc' },
@@ -1222,8 +1136,6 @@ const styles = {
   modalBackdrop: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(2, 6, 23, 0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000 },
   certCard: { backgroundColor: '#0f172a', border: '2px solid #818cf8', padding: '32px', borderRadius: '16px', maxWidth: '500px', width: '90%', position: 'relative' },
   closeBtn: { position: 'absolute', top: '16px', right: '16px', background: 'none', color: '#94a3b8', fontSize: '16px' },
-
-  /* Modern Footer Styles */
   footerContainer: { backgroundColor: '#0f172a', borderTop: '1px solid #1e293b', marginTop: '60px' },
   footerInner: { maxWidth: '1200px', margin: '0 auto', padding: '48px 20px 24px 20px' },
   footerGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '32px', marginBottom: '40px' },
